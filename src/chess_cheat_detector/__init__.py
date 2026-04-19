@@ -1,0 +1,5 @@
+__project_name__ = """chess_cheat_detector"""
+__author__ = """Matthieu Daviaud"""
+__email__ = """matthieu.daviaud@gmail.com"""
+__version__ = """0.1.0"""
+description = """Programme d'évaluation du niveau de suspicion de triche aux échecs"""
