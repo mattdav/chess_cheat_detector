@@ -140,4 +140,4 @@ uv.lock
 src/chess_cheat_detector/data/
 src/chess_cheat_detector/log/
 src/chess_cheat_detector/config/
-claude-progress.txt
+.claude/

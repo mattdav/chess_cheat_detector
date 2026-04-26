@@ -153,16 +153,28 @@ uv run inv test   # tous les tests doivent passer
 
 ```
 src/chess_cheat_detector/
-├── bin/        ← scripts exécutables et points d'entrée CLI
+├── bin/        ← **tous** les modules Python (métier, I/O, CLI)
 ├── config/     ← classe Settings (pydantic-settings) et fichiers yaml
-├── data/       ← accès, chargement et transformation des données
+├── data/       ← dossier de ressources (PGN, rapports générés) — pas de .py
 ├── log/        ← configuration du logging
 ├── __init__.py
 └── __main__.py ← point d'entrée principal
 ```
 
-Chaque sous-module a sa propre responsabilité. Ne pas mélanger logique métier
-et configuration dans le même fichier.
+Répartition des responsabilités :
+
+- **`bin/`** : tout le code Python du projet — logique métier, algorithmes,
+  classes de domaine, adaptateurs d'I/O (clients API, lecteurs de fichiers),
+  points d'entrée CLI. Les regroupements internes se font par fichiers
+  au sein de `bin/`, pas en créant de nouveaux sous-packages.
+- **`data/`** : dossier de ressources. Contient les fichiers de données
+  utiles (entrées `.pgn`/`.xlsx`/`.csv` fournis, sorties `.md` générées).
+  **Aucun fichier `.py` ici**, pas même `__init__.py`.
+- **`config/`** : classe `Settings` et fichiers de configuration.
+- **`log/`** : configuration du logging.
+
+Accéder aux fichiers de `data/` depuis le code via
+`utils.get_package_dir("data")`.
 
 ---
 

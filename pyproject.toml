@@ -15,6 +15,17 @@ requires-python = ">=3.13"
 dependencies = [
     "beartype>=0.22.9",
     "pydantic-settings>=2.0",
+    "chess>=1.11.1",
+    "requests>=2.32.0",
+    "maia2>=0.9",
+    "numpy>=2.4.4",
+    "torch>=2.10.0",
+    "einops>=0.8.2",
+    "tqdm>=4.67.3",
+    "pyzstd>=0.19.1",
+    "pyyaml>=6.0.3",
+    "gdown>=6.0.0",
+    "pandas>=3.0.2",
 ]
 
 [project.scripts]
@@ -23,6 +34,7 @@ chess_cheat_detector = "chess_cheat_detector.__main__:main"
 [project.optional-dependencies]
 dev = [
     "pytest-cov>=7.1.0",
+    "types-requests>=2.32.0",
 ]
 docs = [
     "sphinx>=9.1.0",
